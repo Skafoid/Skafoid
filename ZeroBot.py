@@ -169,7 +169,7 @@ def trapNoLider(x = 1040):
 def trapLider(x = 1040):
     time.sleep(1)
 
-    while testEmpty('image/TrapEmpty.jpg',conf=.85) and x > 400:
+    while testEmpty('image/TrapEmpty.jpg',conf=.7) and x > 400:
 
         pyautogui.moveTo(x, 570, duration=0.5)
         pyautogui.dragTo(850, 250, duration=0.5)
@@ -182,6 +182,10 @@ def trapLider(x = 1040):
     time.sleep(1)
 
     print('Выход из ловушки Лидер')
+
+    if testEmpty('image/TrapEmpty.jpg',conf=.7):
+        print("*** Перезапуск ловушки лидера ***")
+        time.sleep(3)
 
     while testEmpty('image/TrapEndChangeLider.jpg'):
         press_battle_confidence('image/TrapEndChangeLider.jpg', 0.7)
