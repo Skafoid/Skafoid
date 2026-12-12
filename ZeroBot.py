@@ -87,13 +87,13 @@ def bunkerEnd():
 def testEmpty(img, conf=.7):
     try:
         if locateOnScreen(img, confidence=conf):
-            print('Изображение найдено')
+            print('testEmpty - Изображение найдено')
             return True
         else:
-            print('!!! НЕ найдено изображение !!!')
+            print('testEmpty - !!! НЕ найдено изображение !!!')
             return False
     except:
-        print('!!! Ошибка изображения !!!')
+        print('testEmpty - !!! Ошибка изображения !!!')
         return False
 
 
@@ -167,9 +167,9 @@ def trapNoLider(x = 1040):
 
 
 def trapLider(x = 1040):
-    time.sleep(1)
+    time.sleep(3)
 
-    while testEmpty('image/TrapEmpty.jpg',conf=.7) and x > 400:
+    while testEmpty('image/TrapEmpty.jpg') and x > 400:
 
         pyautogui.moveTo(x, 570, duration=0.5)
         pyautogui.dragTo(850, 250, duration=0.5)
