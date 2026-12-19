@@ -169,7 +169,7 @@ def trapNoLider(x = 1040):
 def trapLider(x = 1040):
     time.sleep(3)
 
-    while testEmpty('image/TrapEmpty.jpg') and x > 400:
+    while testEmpty('TrapEmptyLider.jpg') and x > 400:
 
         pyautogui.moveTo(x, 570, duration=0.5)
         pyautogui.dragTo(850, 250, duration=0.5)
