@@ -167,7 +167,10 @@ def trapNoLider(x = 1040):
 
 
 def trapLider(x = 1040):
-    time.sleep(3)
+    time.sleep(1)
+    press_battle_confidence('image/TrapLiderComeIn.jpg', 0.7)
+
+    time.sleep(2)
 
     while testEmpty('image/TrapEmptyLider.jpg', conf=.7) and x > 400:
 
