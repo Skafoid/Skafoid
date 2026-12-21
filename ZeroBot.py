@@ -181,14 +181,15 @@ def trapLider(x = 1040):
         x -= 40
         time.sleep(2)  # Добавил для проверки ловушки
 
+    pyautogui.click(30, 30)
     press_battle_confidence('image/TrapReady.jpg', 0.7)
     time.sleep(1)
-    press_battle_confidence('image/TrapEndChangeLider.jpg', 0.7)
-    time.sleep(1)
+
+    while testEmpty('image/TrapEndChangeLider.jpg'):
+        press_battle_confidence('image/TrapEndChangeLider.jpg', 0.7)
+        time.sleep(1)
+
     press_battle_confidence('image/TrapClose.jpg', 0.7)
-
-    pyautogui.click(30, 30)
-
     print('Выход в основной цикл')
 
 
