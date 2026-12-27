@@ -40,7 +40,7 @@ def press_battle_confidence(button, conf=.7, *args):
 
             return eval(*args)
     except Exception as e:
-        print(e, '!!!!!!!!!!!')
+        None
 
 def start():
     activwindow('Zero City')
