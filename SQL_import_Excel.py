@@ -1,16 +1,37 @@
+
 import pandas as pd
 import sqlite3
 
-# Подключение к SQLite (создаст файл, если его нет)
-conn = sqlite3.connect('data.db')
 
-# Чтение Excel и запись в SQLite
-# sheet_name=None — обрабатываются все листы, имя_таблицы — имя для каждой таблицы
-df = pd.read_excel('data.xlsx', sheet_name=None)
-df.to_sql('данные', conn, if_exists='replace', index=False)
+def create_sql_base():
+    conn = sqlite3.connect('sintes.db')
 
-# Если нужно добавить данные к существующей таблице — используйте 'append'
-# df.to_sql('данные', conn, if_exists='append', index=False)
+    # sheet_name=None — читаем все листы, получаем словарь {имя_листа: DataFrame}
+    sheets = pd.read_excel('Sintez_test.xlsx', sheet_name=None)
 
-conn.commit()
-conn.close()
+    for sheet_name, df in sheets.items():
+        df.to_sql('данные_' + str(sheet_name), conn, if_exists='replace', index=False)
+        print(f'Лист «{sheet_name}»: записано {len(df)} строк')
+
+    conn.commit()
+    conn.close()
+
+def read_sql_base():
+    conn = sqlite3.connect('sintes.db')
+
+    # Список всех таблиц в базе
+    tables = pd.read_sql(
+        "SELECT name FROM sqlite_master WHERE type='table'",
+        conn
+    )
+    print(tables)
+
+    # Чтение таблицы в DataFrame
+    df = pd.read_sql('SELECT * FROM данные_Лист1', conn)
+    print(df.head())  # первые 5 строк
+    print(df.shape)  # размер: (строки, столбцы)
+
+    conn.close()
+
+
+read_sql_base()
