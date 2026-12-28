@@ -4,10 +4,10 @@ import sqlite3
 
 
 def create_sql_base():
-    conn = sqlite3.connect('sintes.db')
+    conn = sqlite3.connect('mineraly.db')
 
     # sheet_name=None — читаем все листы, получаем словарь {имя_листа: DataFrame}
-    sheets = pd.read_excel('tabmend_clear copy.xlsx', sheet_name=None)
+    sheets = pd.read_excel('mineraly.xlsx', sheet_name=None)
 
     for sheet_name, df in sheets.items():
         df.to_sql(str(sheet_name), conn, if_exists='replace', index=False)
@@ -17,18 +17,18 @@ def create_sql_base():
     conn.close()
 
 def read_sql_base():
-    conn = sqlite3.connect('sintes.db')
+    conn = sqlite3.connect('mineraly.db')
 
     # Список всех таблиц в базе
     tables = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table'", conn)
-    # print(tables)
+    print(tables)
 
     # Чтение таблицы в DataFrame
-    df = pd.read_sql('SELECT * FROM Лист1', conn)
-    # print(df.head())  # первые 5 строк
-    # print(df.shape)  # размер: (строки, столбцы)
+    df = pd.read_sql('SELECT * FROM Минералы', conn)
+    print(df.head())  # первые 5 строк
+    print(df.shape)  # размер: (строки, столбцы)
 
-    cell = df.at[2, '118']
+    cell = df.at[8, 'him']
     print(cell)
 
     conn.close()
